@@ -1,0 +1,104 @@
+html, body {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  /* Prevent sub-pixel jitter from font smoothing changes during scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.app-main {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+  /* Promote to its own paint layer so scroll inside doesn't trigger sidebar repaint */
+  contain: layout paint;
+}
+
+.app-content {
+  flex: 1 1 auto;
+  padding: 28px;
+  background: var(--bgchange);
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  /* Strict containment: nothing inside affects layout outside, no scroll jitter */
+  contain: strict;
+  /* GPU-accelerated scrolling — no repaint of sidebar/header/footer during scroll */
+  /* will-change: scroll-position; */
+  /* -webkit-overflow-scrolling: touch; */
+  /* transform: translateZ(0); */
+  overscroll-behavior: none;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+
+}
+
+.app-footer {
+  padding: 18px 28px;
+  background: linear-gradient(135deg, #ffffff 0%, #F0F9FF 100%);
+  border-top: 1px solid #CBD8E6;
+  color: #0369A1;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  position: relative;
+  /* Footer painted on its own layer, never repaints during content scroll */
+  contain: layout paint;
+}
+
+/* Gradient stripe at the top edge (mirrors the header) */
+.app-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+   background: #0EA5E9;
+}
+
+/* Optional: highlight any link or strong text inside the footer */
+.app-footer a,
+.app-footer strong {
+  background: linear-gradient(135deg, #0C4A6E 0%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.app-footer a:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .app-content {
+    padding: 20px 16px;
+  }
+  .app-footer {
+    padding: 14px 16px;
+    font-size: 11.5px;
+  }
+}
